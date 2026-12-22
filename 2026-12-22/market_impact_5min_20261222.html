@@ -1,0 +1,470 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPT-Ada・Claude 5.6の市場インパクト ― 役員向け5分版 2026年12月22日</title><style>
+/* =========================================================
+   完全オフライン。外部リソース参照ゼロ。
+   フォントはWindows/Mac標準搭載のもののみ。
+   投影前提のため文字サイズは vw と vh の小さい方に追従させ、
+   16:9 の短い画面でも1枚に収まるようにしている。
+   ========================================================= */
+:root{
+  --ink:#1d1d1f;
+  --ink-2:#6e6e73;
+  --line:#d2d2d7;
+  --bg:#ffffff;
+  --bg-2:#f5f5f7;
+  --blue:#0066cc;
+  --blue-soft:#b8d4f0;
+  --amber:#8a6d1f;
+  --amber-bg:#fdf9ef;
+  --amber-line:#d9b85c;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:"Yu Gothic Medium","Yu Gothic",YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+section{
+  height:100vh;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:3.4vh 5vw;
+  position:relative;
+  overflow:hidden;
+}
+.wrap{width:100%;max-width:1240px;}
+/* 行末に1文字だけ残る折り返しを避ける。語中で切りたくない語句は .nb で囲む */
+p,td,th,li{text-wrap:pretty;}
+.nb{white-space:nowrap;}
+.center{text-align:center;}
+
+/* ---------- タイポ ---------- */
+h2{
+  font-size:clamp(26px,min(3.15vw,5.35vh),52px);
+  line-height:1.25;
+  letter-spacing:-0.02em;
+  margin:0 0 .38em;
+  font-weight:700;
+}
+.kicker{
+  font-size:clamp(13px,min(1.12vw,1.9vh),19px);
+  letter-spacing:0.18em;
+  color:var(--ink-2);
+  margin:0 0 .6em;
+  font-weight:600;
+}
+.lead{font-size:clamp(16px,min(1.45vw,2.45vh),26px);line-height:1.65;color:var(--ink-2);margin:0;}
+.pop{color:var(--blue);}
+.tight{letter-spacing:-0.03em;}
+
+/* ---------- Hero ---------- */
+.hero{background:#000;color:#fff;}
+.hero .cover-title{
+  font-size:clamp(28px,min(4.6vw,7.8vh),82px);
+  font-weight:700;
+  letter-spacing:-0.035em;
+  line-height:1.2;
+  margin:0;
+}
+.hero .cover-lead{
+  font-size:clamp(15px,min(1.45vw,2.45vh),26px);
+  color:#a1a1a6;
+  margin:1.5em auto 0;
+  max-width:42em;
+  line-height:1.75;
+  font-weight:500;
+}
+.hero .q{
+  font-size:clamp(17px,min(1.82vw,3.1vh),32px);
+  color:#a1a1a6;font-weight:700;line-height:1.5;margin:0 0 1.2em;
+}
+/* 1枚目の引用。数字の主役を邪魔しないよう、罫線1本と小さめの字で置く */
+.hero .quote{max-width:46em;margin:2.7em auto 0;text-align:left;border-left:3px solid #3a3a42;padding-left:1.3em;}
+.hero .qt{font-size:clamp(13px,min(1.18vw,2vh),21px);color:#75757c;font-style:italic;line-height:1.65;margin:0;}
+.hero .qt em{color:#9a9aa2;}
+.hero .qs{font-size:clamp(16px,min(1.52vw,2.58vh),28px);color:#a1a1a6;line-height:1.6;margin:.7em 0 0;}
+.hero .qs strong{color:#fff;font-weight:700;}
+.hero .qcite{font-size:clamp(12px,min(1.05vw,1.78vh),19px);color:#6e6e73;margin:.6em 0 0;letter-spacing:.02em;}
+.hero .qcite strong{color:#8a8a90;font-weight:700;}
+.scrollhint{
+  position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);
+  color:#6e6e73;font-size:13px;letter-spacing:.1em;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+/* ---------- 汎用パーツ ---------- */
+.alt{background:var(--bg-2);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,36px);align-items:stretch;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(11px,1.5vw,24px);align-items:stretch;}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:clamp(12px,min(1.45vw,2.45vh),22px);
+}
+.card h3{font-size:clamp(16px,min(1.42vw,2.42vh),25px);margin:0 0 .6em;font-weight:700;}
+.card p{margin:0;font-size:clamp(14px,min(1.15vw,1.95vh),22px);line-height:1.7;color:var(--ink-2);}
+/* .card p より詳細度を上げる（これが無いと大きい数字が本文サイズに潰れる） */
+.big-num,.card p.big-num{
+  font-size:clamp(32px,min(4.3vw,7.3vh),72px);font-weight:700;letter-spacing:-0.03em;line-height:1;
+  color:var(--ink);
+}
+.unit{font-size:.42em;font-weight:600;color:var(--ink-2);margin-left:.15em;}
+.foot{
+  margin-top:.85em;font-size:clamp(12px,min(.95vw,1.6vh),18px);color:#86868b;line-height:1.7;
+}
+/* 入れ子カード（1枚に複数情報を載せる密度用） */
+.mini{padding:clamp(9px,min(1vw,1.7vh),15px);}
+.mini .big-num,.mini p.big-num{font-size:clamp(24px,min(3vw,5.1vh),48px);}
+.mini p{font-size:clamp(14px,min(1.2vw,2.05vh),22px);line-height:1.55;}
+
+/* ---------- ファネル図 ---------- */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px;margin:.8em 0 .3em;}
+.funnel-band{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#fff;font-weight:700;border-radius:9px;padding:10px 14px;width:100%;
+  font-size:clamp(13px,min(1.12vw,1.9vh),19px);line-height:1.35;
+  opacity:0;transform:translateY(10px) scaleX(.94);transform-origin:center;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,.9,.28,1);
+}
+.in .funnel-band{opacity:1;transform:translateY(0) scaleX(1);}
+.funnel-band small{display:block;font-weight:500;opacity:.85;font-size:.84em;margin-top:3px;}
+.funnel-arrow{color:var(--ink-2);font-size:13px;line-height:1;opacity:0;transition:opacity .4s ease .15s;}
+.in .funnel-arrow{opacity:1;}
+
+/* 大きい数字のカウントアップ */
+[data-count]{font-variant-numeric:tabular-nums;}
+
+/* ---------- バーチャート ---------- */
+.bars{display:flex;flex-direction:column;gap:clamp(7px,min(1vw,1.7vh),14px);}
+.bar{display:grid;grid-template-columns:minmax(120px,14vw) 1fr minmax(66px,6vw);align-items:center;gap:clamp(8px,1vw,16px);}
+.bar .nm{font-size:clamp(12px,min(1.08vw,1.85vh),19px);text-align:right;line-height:1.3;}
+.bar .nm small{display:block;color:var(--ink-2);font-size:.84em;font-weight:400;}
+.track{background:#e3e3e6;border-radius:99px;height:clamp(14px,min(1.7vw,2.9vh),28px);overflow:hidden;}
+.fill{
+  height:100%;border-radius:99px;background:var(--blue-soft);
+  width:0;transition:width 1.15s cubic-bezier(.22,.9,.28,1);
+}
+.fill.key{background:var(--blue);}
+.fill.nil{background:#9ea3ab;}
+/* 他社と横並びで比較できない数字は縞で区別する（同じ棒グラフに並べても混同させないため） */
+.fill.cond{background:repeating-linear-gradient(135deg,var(--blue) 0 6px,#6ea8e4 6px 12px);}
+/* 満点＝基準点の行。実測値ではないので塗らず、破線の枠だけで示す */
+    .bar.ref .track{background:transparent;border:1px dashed #b9b9c0;}
+    .bar.ref .nm,.bar.ref .vl{color:var(--ink-2);font-weight:500;}
+    /* Astra の2行を強調（この2本が本題なので、他社・人間の行と差をつける） */
+.bar.hl{background:rgba(0,102,204,.07);border-radius:9px;padding:5px 7px;margin:-5px -7px;}
+.bar.hl .nm{font-weight:700;color:var(--ink);}
+.bar.hl .nm small{color:var(--blue);font-weight:600;}
+.bar.hl .vl{color:var(--blue);}
+.bar .vl{font-size:clamp(15px,min(1.28vw,2.18vh),24px);font-weight:700;white-space:nowrap;}
+.in .fill{width:var(--w);}
+/* 半カラムに収める圧縮版 */
+.bars.compact .bar{grid-template-columns:minmax(80px,8vw) 1fr minmax(50px,4.6vw);gap:8px;}
+.bars.compact .nm{font-size:clamp(11px,min(.95vw,1.62vh),17px);}
+.bars.compact .vl{font-size:clamp(13px,min(1.12vw,1.92vh),21px);}
+.bars.compact .track{height:clamp(12px,min(1.4vw,2.4vh),22px);}
+
+/* ---------- 比較テーブル ---------- */
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,min(1.1vw,1.88vh),21px);}
+th,td{padding:.5em .4em;border-bottom:1px solid var(--line);text-align:right;}
+th:first-child,td:first-child{text-align:left;}
+th{font-size:.85em;color:var(--ink-2);font-weight:600;border-bottom:1.5px solid #b9b9be;}
+td.g{color:var(--blue);font-weight:700;}
+/* 表内の見出し行（知識／自律作業の区切り） */
+tr.grp td{
+  font-size:.85em;font-weight:700;color:var(--ink-2);
+  padding-top:.95em;border-bottom:1px solid var(--line);text-align:left;
+}
+tr.grp td .hint2{font-weight:600;}
+/* 英語の評価名だけでは伝わらないため、下に日本語の補足を添える */
+td small,th small{display:block;color:var(--ink-2);font-size:.8em;font-weight:400;line-height:1.3;margin-top:.15em;}
+.tag{
+  display:inline-block;border:1px solid var(--line);border-radius:99px;
+  padding:.3em .85em;font-size:clamp(12px,min(1.05vw,1.8vh),19px);color:var(--ink-2);margin:.18em .2em;
+}
+
+/* ---------- 動画 ---------- */
+.vid{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
+  background:#111;border:1px solid #2a2a2e;
+}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.vid .hint{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  color:#8a8a90;font-size:clamp(12px,min(1.05vw,1.8vh),18px);line-height:1.9;text-align:center;padding:1em;
+}
+.vid .hint code{background:#1e1e22;color:#c9c9cf;padding:.15em .5em;border-radius:5px;font-size:.95em;}
+.caption{margin-top:.7em;font-size:clamp(14px,min(1.2vw,2.05vh),22px);line-height:1.55;}
+
+/* ---------- 制約セクション（トーン切替） ---------- */
+.warn{background:#17171a;color:#f5f5f7;}
+.warn h2{color:#fff;}
+.warn .kicker{color:#c8a24a;}
+.warn .card{background:#212126;border-color:#35353c;}
+.warn .card h3{color:#e8c979;}
+.warn .card p{color:#a1a1a6;}
+.warn .big-num,.warn .card p.big-num{color:#fff;}
+.warn .unit{color:#8a8a90;}
+.warn .foot{color:#75757c;}
+.warn .lead{color:#c7c7cc;}
+
+/* 制約カード内のミニ単価グラフ（暗色地） */
+.warn .track{background:#35353c;}
+.warn .fill{background:#5f5f68;}
+.warn .fill.key{background:#e8c979;}
+.warn .bar .nm{color:#a1a1a6;}
+.warn .bar .vl{color:#c7c7cc;}
+.warn .bar.hl .nm,.warn .bar.hl .vl{color:#fff;}
+.warn .bars.mini2 .bar{grid-template-columns:minmax(96px,9.5vw) 1fr minmax(42px,4vw);gap:7px;}
+.warn .bars.mini2 .nm{font-size:clamp(10px,min(.86vw,1.46vh),15px);line-height:1.25;}
+.warn .bars.mini2 .vl{font-size:clamp(11px,min(.94vw,1.6vh),16px);}
+.warn .bars.mini2 .track{height:clamp(9px,min(1.02vw,1.74vh),16px);}
+.warn .bars.mini2{gap:clamp(5px,.72vh,9px);}
+
+/* ---------- 予測セクション（意図的に未完成な見た目） ---------- */
+.fc .card.dash{border:2px dashed #b0b0b6;background:#fafafa;box-shadow:none;}
+.fc .card.dash h3{color:var(--ink-2);}
+.badge{
+  display:inline-block;background:#6e6e73;color:#fff;border-radius:7px;
+  padding:.24em .9em;font-size:clamp(12px,min(1.05vw,1.8vh),19px);font-weight:700;letter-spacing:.1em;
+  margin-bottom:.7em;
+}
+/* 62.7% と 99.9% の測り方の違いを説明する注記 */
+.numnote{
+  border:1px solid var(--line);border-radius:12px;background:var(--bg-2);
+  padding:clamp(9px,min(1.05vw,1.8vh),16px) clamp(12px,1.4vw,20px);
+  margin-top:clamp(7px,1.1vh,13px);
+}
+.numnote p{margin:0;font-size:clamp(12px,min(1.08vw,1.85vh),19px);line-height:1.7;color:var(--ink-2);}
+.numnote strong{color:var(--ink);}
+.numnote .k{color:var(--blue);font-weight:700;}
+
+/* 「予測ではなく事実」の枠。年月を左に揃えて並べ、進み方の速さを見せる */
+.factbox p{color:var(--ink);margin-top:.36em;}
+.factbox p:first-child{margin-top:0;}
+.factbox .when{color:var(--blue);font-weight:700;margin-right:.4em;}
+.factbox .cav{color:var(--ink-2);font-size:.9em;margin-top:.55em;line-height:1.55;}
+
+/* 締めの黒帯（冒頭の黒画面と呼応させる） */
+.closer{
+  background:#17171a;color:#fff;border-radius:14px;text-align:center;
+  padding:clamp(10px,min(1.28vw,2.2vh),20px) 1.2em;margin-top:clamp(8px,1.1vh,16px);
+}
+/* 締めが本発表のまとめであることを明示するラベル */
+.closer .clabel{display:inline-block;border:1px solid #4a4a51;border-radius:99px;padding:.3em 1.1em;font-size:clamp(11px,min(.95vw,1.62vh),17px);color:#c7c7cc;letter-spacing:.2em;font-weight:700;margin:0 0 .75em;line-height:1.2;}
+.closer p{margin:0;font-weight:700;line-height:1.45;font-size:clamp(18px,min(2.05vw,3.5vh),36px);}
+/* 締めは「変わらなかった側」と「変わった側」を対比させる */
+.closer .c1{font-size:clamp(13px,min(1.18vw,2vh),21px);color:#a1a1a6;font-weight:600;}
+.closer .c2{font-size:clamp(17px,min(1.85vw,3.15vh),32px);margin-top:.35em;}
+.closer .c3{font-size:clamp(15px,min(1.58vw,2.7vh),28px);margin-top:.5em;color:#c7c7cc;}
+/* 締めの但し書き。6枚目の制約と同じ琥珀で呼応させる */
+.closer .cnote{margin-top:.8em;padding-top:.7em;border-top:1px solid #35353c;}
+.closer .c4{font-size:clamp(12px,min(1.2vw,2.05vh),21px);color:#8a8a90;font-weight:600;}
+.closer .c5{font-size:clamp(14px,min(1.48vw,2.5vh),26px);color:#a1a1a6;font-weight:600;margin-top:.5em;line-height:1.6;}
+.closer .num{font-size:.72em;font-weight:600;color:#8a8a90;margin-left:.4em;}
+
+/* ---------- 進行ドット ---------- */
+.dots{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:11px;z-index:50;
+}
+.dots i{
+  width:7px;height:7px;border-radius:50%;background:#c7c7cc;display:block;
+  transition:.35s;cursor:pointer;
+}
+.dots i.on{background:var(--blue);transform:scale(1.55);}
+.dots.ondark i{background:#4a4a51;}
+.dots.ondark i.on{background:#fff;}
+
+/* 操作ヒントは投影中に映り込まないよう数秒で消す（マウスを動かすと再表示） */
+.helpkey{
+  position:fixed;left:16px;bottom:14px;z-index:55;color:#b8b8be;font-size:11.5px;
+  letter-spacing:.04em;transition:opacity .8s;pointer-events:none;
+}
+.helpkey.hide{opacity:0;}
+
+/* ---------- 印刷（PDFバックアップ用） ---------- */
+@media print{
+  body{overflow:visible;scroll-snap-type:none;}
+  section{height:auto;min-height:0;page-break-after:always;padding:26px 30px;}
+  .scrollhint,.dots,.helpkey{display:none!important;}
+  .hero,.warn{background:#fff!important;color:#000!important;}
+  .hero .huge,.hero .q,.warn h2,.warn .big-num{color:#000!important;}
+  .hero .sub,.hero .ctx,.warn .card p,.warn .lead{color:#444!important;}
+  .warn .card{background:#fff!important;border-color:#999!important;}
+  .closer{background:#fff!important;color:#000!important;border:1.5px solid #999;}
+  .closer p{color:#000!important;}
+  .fill{width:var(--w)!important;transition:none!important;}
+  .funnel-band,.funnel-arrow{opacity:1!important;transform:none!important;transition:none!important;}
+}
+@media (max-width:900px){
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .bar{grid-template-columns:110px 1fr 58px;}
+}
+
+
+/* 2026-12-22: report layouts; palette and navigation from executive briefing */
+section{padding:4vh 5.5vw;}
+.wrap{max-width:1300px;}
+.cover-kicker{font-size:clamp(15px,min(1.55vw,2.8vh),28px);letter-spacing:.15em;color:#8c8c92;margin:0 0 1.7em;font-weight:600}
+.date{font-size:clamp(13px,min(1.17vw,2vh),20px);color:#85858b;margin:3em 0 0;font-style:italic}
+.sources{font-size:clamp(11px,min(.95vw,1.6vh),17px);margin-top:1.1em;color:#6e6e73;line-height:1.55}
+.sources a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.warn .sources,.warn .sources a{color:#b8b8bc;}
+.paneltitle{font-size:clamp(16px,min(1.42vw,2.4vh),24px);margin:0 0 .7em;padding-bottom:.4em;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(18px,2.5vw,40px);align-items:start}
+.timeline{margin-top:1.2em;border-top:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:85px 140px minmax(0,1fr) 145px;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:clamp(8px,1.15vh,12px) 14px;font-size:clamp(14px,min(1.45vw,2.45vh),24px)}
+.trow small{display:block;font-size:.73em;color:var(--ink-2);line-height:1.4;margin-top:.15em}
+.trow .when{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:700}.company{font-weight:700;font-size:.9em}.google{color:#356abc}.openai{color:#167956}.anthropic{color:#bf5a38}
+.type{justify-self:end;font-size:.8em;color:var(--ink-2);font-weight:600}
+.hlrow{background:#eff6fd}.limit{color:#8a6d1f;}
+.takeaway{font-size:clamp(18px,min(1.7vw,2.9vh),29px);font-weight:700;text-align:center;margin:1.1em 0 .3em;color:var(--ink)}
+.cmp{font-size:clamp(13px,min(1.26vw,2.13vh),22px);font-variant-numeric:tabular-nums}
+.cmp td,.cmp th{padding:.65em .45em}.cmp .strongrow{background:#e7f2ff}.cmp td:first-child{font-weight:600}
+.cost td,.cost th{padding:.68em .45em}
+.bars{gap:clamp(8px,1.7vh,15px)}.bar{grid-template-columns:minmax(130px,12vw) 1fr minmax(45px,4.6vw)}.bar .nm{text-align:left;font-size:clamp(13px,min(1.15vw,1.94vh),20px)}
+.fill,.in .fill{width:var(--w);transition:none}
+.metricpair{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center;margin:1.2em 0}
+.metricpair .big-num{font-size:clamp(25px,min(3.18vw,5.4vh),54px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.metricpair p{margin-top:.38em;color:var(--ink-2);font-size:clamp(13px,min(1.05vw,1.8vh),18px)}
+.flowline{display:flex;align-items:center;gap:8px;margin:1.4em 0;}
+.node{width:30%;text-align:center;background:#f5f5f7;border:1px solid var(--line);border-radius:8px;padding:13px 7px;font-weight:600;font-size:clamp(12px,min(1.06vw,1.8vh),18px);line-height:1.4}
+.flowarr{font-size:clamp(13px,min(1.1vw,2vh),20px);color:var(--ink-2)}
+.keynode{background:#e7f2ff;color:var(--blue);border-color:#b8d4f0}
+.duplex{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:10px;margin:1.4em 0 1.1em}
+.person{border:1px solid var(--line);border-radius:9px;text-align:center;padding:14px 7px;font-size:clamp(16px,min(1.45vw,2.45vh),24px)}
+.person small{display:block;font-size:.62em;margin-top:.35em;font-weight:500;color:var(--ink-2)}
+.duplexlines{font-size:clamp(11px,min(.91vw,1.55vh),16px);color:var(--blue);font-weight:600;text-align:center;line-height:2}
+.duplexlines div{border-bottom:2px solid var(--blue-soft)}
+.labeltxt{margin:0 0 .85em!important;font-size:clamp(14px,min(1.27vw,2.16vh),22px)!important;line-height:1.55!important;color:var(--ink)!important}
+.warn .labeltxt{color:#e7e7ed!important}
+.warn .card{padding:clamp(15px,1.6vw,26px)}
+.warn .card.dashed{border:2px dashed #8c7a5a}
+.warn .rankline{display:grid;grid-template-columns:63px 1fr 52px;align-items:center;padding:12px 0;border-bottom:1px solid #424249;gap:12px;color:#c7c7cc;font-size:clamp(14px,min(1.18vw,2vh),21px)}
+.warn .rankline strong{color:#fff}.warn .rankline .score{color:#e8c979;font-size:1.6em;font-weight:700;text-align:right}
+.warn .card .caption{margin:.8em 0}
+.hero .cover-title{font-size:clamp(30px,min(5.4vw,9.2vh),100px)}
+.hero .cover-lead{max-width:48em;font-size:clamp(17px,min(1.7vw,2.9vh),28px)}
+@media (max-width:900px){.grid2,.grid3,.split{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.trow{grid-template-columns:60px 100px 1fr 100px;gap:8px}}
+@media print{
+ @page{size:16in 9in;margin:0;}
+ html,body{width:16in;height:auto;background:#fff;overflow:visible}
+ section{width:16in;height:9in;min-height:9in;max-height:9in;padding:.38in .82in;page-break-after:always;break-after:page;overflow:hidden;}
+ section:last-of-type{page-break-after:auto;break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero{background:#000!important;color:white!important}
+ .hero .cover-title{color:white!important}
+ .warn{background:#17171a!important;color:#f5f5f7!important}
+ .warn h2,.warn .big-num{color:white!important}
+ .warn .card{background:#212126!important;border-color:#35353c!important}
+ .warn .card p,.warn .lead{color:#c7c7cc!important}
+ .warn .card.dashed{border-color:#8c7a5a!important}
+ .warn .labeltxt{color:#e7e7ed!important}
+ .closer{background:#17171a!important;color:#fff!important;border:0}
+ .closer p{color:#fff!important}
+ .fill{width:var(--w)!important}
+}
+
+/* 5分版（市場インパクト）の追加分 */
+.wrap>h2{margin-bottom:.65em}
+.t td,.t th{text-align:left;vertical-align:top;line-height:1.5;padding:.62em .7em}
+.t{font-size:clamp(14px,min(1.34vw,2.3vh),24px)}
+.t td:first-child{font-weight:700;white-space:nowrap}
+.t .o{color:var(--blue);font-weight:700}
+.card p.b{color:var(--ink);font-size:clamp(14px,min(1.3vw,2.25vh),24px);line-height:1.6}
+.card p.b+p.b{margin-top:.65em}
+.view{background:#e7f2ff;border-left:5px solid var(--blue);border-radius:8px;padding:.75em 1.1em;margin:1.1em 0 0;font-size:clamp(15px,min(1.42vw,2.45vh),26px);line-height:1.55}
+.view b{color:var(--blue);margin-right:.5em}
+.hero .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em;text-align:left;margin:3em 0 0}
+.hero .pts div{border-top:2px solid #4a4a51;padding-top:.8em;font-size:clamp(15px,min(1.42vw,2.45vh),26px);line-height:1.55;color:#c7c7cc}
+.hero .pts strong{display:block;color:#fff;margin-bottom:.25em}
+.hero .cover-title{font-size:clamp(28px,min(4.3vw,7.4vh),80px)}
+.pair{display:grid;grid-template-columns:6.2em 1fr;gap:.35em .8em;align-items:center;font-size:clamp(13px,min(1.2vw,2.05vh),22px)}
+.pair .y{font-weight:700;grid-row:span 2}
+.pair .r{display:grid;grid-template-columns:1fr 6.6em;gap:.6em;align-items:center;white-space:nowrap}
+.pair .track{height:clamp(12px,min(1.4vw,2.4vh),22px)}
+.bar{grid-template-columns:minmax(130px,12vw) 1fr clamp(100px,min(8.6vw,14.6vh),160px)}
+.lg{font-size:clamp(12px,min(1.05vw,1.8vh),19px)!important;color:var(--ink-2);margin:0 0 1em!important}
+.lg i{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin:0 .35em 0 0;vertical-align:-.08em}
+.lg span{margin-right:1.2em}
+</style></head><body>
+<section class="hero"><div class="wrap center"><p class="cover-kicker">GPT-Ada ／ Claude Opus・Sonnet 5.6 の市場インパクト</p>
+<h1 class="cover-title">AI株全体の売り買いではなく、<br>勝ち負けの差を広げる材料</h1>
+<div class="pts"><div><strong>① 効く場所が違う</strong>Claude 5.6はソフトと業務コスト、<span class="nb">GPT-Ada</span>は設備投資の前提に効く</div>
+<div><strong>② 焦点は既存GPUの延命</strong>ソフトの改善が、GPUの更新時期と資産価値を左右する</div>
+<div><strong>③ 債券にも波及する</strong>AI投資は借入への依存を強め、金利とスプレッドに直結する</div></div>
+<p class="date">2026年12月22日　｜　事実・企業発表・本資料の見解を区別して記載</p></div><div class="scrollhint">↓</div></section>
+<section class=""><div class="wrap"><p class="kicker">12月21日に同日発表</p><h2>2つの発表は、効く時期と場所が違う</h2>
+<table class="t"><tr><th></th><th style="width:43%">Claude Opus 5.6 / Sonnet 5.6</th><th style="width:43%">GPT-Ada</th></tr>
+<tr><td>提供</td><td><span class="o">すぐ使える</span></td><td><span class="o">選定した企業・研究機関のみ</span></td></tr>
+<tr><td>総合性能</td><td>大幅に向上<br>Opus 55→65、Sonnet 52→59（AA指数）</td><td>小幅に向上<br>GPT-6.3 Astra 175 → GPT-Ada 177（Epoch指数）</td></tr>
+<tr><td>際立つ点</td><td>トークン単価は前世代から据え置き</td><td>半導体設計やGPU向けソフトの最適化など、特定の工学領域</td></tr>
+<tr><td>弱点・留保</td><td>業務自動化の評価はOpus 63%で、Gemini 4 Neonの71%に劣る</td><td>一般向けAPIの価格は未公表。主な成果は自社発表</td></tr>
+<tr><td>市場への経路</td><td><strong>ソフトウェアの価格決定力、知的業務のコスト</strong></td><td><strong>設備投資の前提、GPUの更新サイクル</strong></td></tr></table>
+<p class="view"><b>見解</b>Claude 5.6は足元の企業収益に、GPT-Adaは先々の投資計画への期待に効く。</p>
+<p class="foot sources">AA指数はArtificial Analysis、Epoch指数はEpoch AIの総合評価で、相互に比較できない。単価が同じでも、1件あたりの費用は使用量で変わる。出典：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic</a>、<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI</a>、<a href="https://epoch.ai/models/gpt-ada" target="_blank" rel="noopener noreferrer">Epoch AI</a></p></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">GPT-Adaの最重要点</p><h2>ソフトの改善が、GPUの世代交代に匹敵する例が出た</h2>
+<div class="grid2"><div class="card"><h3>同じ処理量に必要なハードウェア費</h3>
+<div class="bars"><div class="bar"><div class="nm">最適化前<small>試算の基準</small></div><div class="track"><div class="fill " style="--w:100.0%"></div></div><div class="vl">1億ドル</div></div><div class="bar"><div class="nm">GPT-Ada適用後<small>最も効果が大きい場合</small></div><div class="track"><div class="fill key" style="--w:28.0%"></div></div><div class="vl">2,800万ドル</div></div></div>
+<p style="margin-top:1.1em">OpenAIの試算。SemiAnalysisがベンチマークを検証。削減幅は目標とする応答速度で変わる。</p></div>
+<div class="card"><h3>前の世代が後継を上回る場面も</h3>
+<p class="b"><strong>GB300＋GPT-Adaのソフト</strong>が、<strong>後継機<span class="nb">Vera Rubin</span>の公開実装</strong>を費用対効果で上回った（OpenAI発表）。</p>
+<p class="b"><strong>条件：</strong>Kimi K3.1-Proの推論で、1ユーザーあたり毎秒300トークン超の高速域に限る。後継機のソフトも今後改善し得る。</p></div></div>
+<p class="view"><b>見解</b>この効果が広がれば、GPUの更新時期、残存価値、データセンター債務の返済原資という3つの前提が揺らぐ。一方、話題のCPU設計「5倍」はシミュレーション上の推定値で、市場への影響はまだ遠い。</p>
+<p class="foot sources">出典：<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI Voyager</a></p></div></section>
+<section class=""><div class="wrap"><p class="kicker">影響の向きを決める分岐点</p><h2>需要の伸びが効率化を上回るかで、勝者が入れ替わる</h2>
+<div class="split"><div class="card"><h3>GPU需要の維持に必要な処理量</h3>
+<div class="bars"><div class="bar"><div class="nm">処理能力 30%増<small>Codexでの実績</small></div><div class="track"><div class="fill " style="--w:36.4%"></div></div><div class="vl">1.3倍</div></div><div class="bar"><div class="nm">処理能力 2倍<small>仮定</small></div><div class="track"><div class="fill " style="--w:56.0%"></div></div><div class="vl">2.0倍</div></div><div class="bar"><div class="nm">費用 72%減<small>前頁の最良ケース</small></div><div class="track"><div class="fill key" style="--w:100.0%"></div></div><div class="vl">約3.6倍</div></div></div>
+<p style="margin-top:1.1em">本資料の単純計算（同一のGPU構成・品質が前提）。処理量の伸びがこれを下回ると、必要なGPUは減る。</p></div>
+<div><table class="t"><tr><th></th><th>需要が上回る</th><th>効率化が上回る</th></tr>
+<tr><td>半導体・電力</td><td>追い風</td><td>逆風</td></tr>
+<tr><td>金利・<br>クレジット</td><td>起債が増え、金利とスプレッドに上昇圧力</td><td>起債圧力は緩むが、既存設備の回収懸念が出る</td></tr>
+<tr><td>AIを使う企業</td><td colspan="2">どちらでもコスト低下の恩恵</td></tr>
+<tr><td>利用者数課金<br>のソフト</td><td colspan="2">どちらでも価格決定力に下押し</td></tr></table></div></div>
+<p class="view"><b>見解</b>本命は「需要は増えるが、利益は偏る」。最も脆弱なのは、利用者数課金のソフト企業と、借入頼みのデータセンター。</p>
+<p class="foot sources">右表は本資料の整理で、個別銘柄の推奨ではない。30%増はGPT-6.3 Astraの処理能力に関するOpenAIの発表値（30%超）。出典：<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI Voyager</a></p></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">金利・クレジットへの波及</p><h2>AI投資の約3分の1が社債頼みに。株だけの話ではない</h2>
+<div class="grid2"><div class="card"><h3>大手5社の設備投資と社債発行</h3>
+<p class="lg"><i style="background:var(--blue-soft)"></i><span>設備投資</span><i style="background:var(--blue)"></i><span>投資適格債の発行</span></p>
+<div class="pair"><div class="y">2025年</div><div class="r"><div class="track"><div class="fill " style="--w:35.5%"></div></div><strong>4,050億ドル</strong></div><div class="r"><div class="track"><div class="fill key" style="--w:9.5%"></div></div><strong>1,080億ドル</strong></div><div class="y">2026年予想</div><div class="r"><div class="track"><div class="fill " style="--w:65.8%"></div></div><strong>7,500億ドル</strong></div><div class="r"><div class="track"><div class="fill key" style="--w:21.9%"></div></div><strong>2,500億ドル</strong></div><div class="y">2027年予想</div><div class="r"><div class="track"><div class="fill " style="--w:100.0%"></div></div><strong>1.14兆ドル</strong></div><div class="r"><div class="track"><div class="fill key" style="--w:35.1%"></div></div><strong>4,000億ドル</strong></div></div>
+<p style="margin-top:1.1em">発行額の対設備投資比は約26%→33%→35%。Goldman Sachsの7月時点の予測（最新値ではない）で、リースや合弁を通じた借入は含まない。</p></div>
+<div class="card"><h3>市場ですでに起きている変化</h3>
+<p class="b"><strong>大手のスプレッドは年初来で約30bp拡大。</strong>米ドル建て投資適格債全体は2bpにとどまる（J.P. Morgan AM、8月時点）。</p>
+<p class="b"><strong>米10年債利回りは5%台。</strong>12月21日に、12月9日以来の5%台へ戻った。資金調達コストは高い。</p>
+<p class="b"><strong>借入の全体像はさらに大きい。</strong>大手以外のAI関連の起債も、2026年は7月時点で約4,120億ドルに達した（Goldman Sachs）。</p></div></div>
+<p class="view"><b>見解</b>GPT-Ada級の効率化は、起債を減らす要因にも、既存設備の価値を下げる要因にもなる。発行体間の差が開きやすい。</p>
+<p class="foot sources">大手5社：Meta、Microsoft、Alphabet、Amazon、Oracle。出典：<a href="https://finance.yahoo.com/markets/article/big-tech-will-fund-more-than-a-third-of-its-ai-investments-with-debt-in-2027-goldman-sachs-predicts-145136150.html" target="_blank" rel="noopener noreferrer">Goldman Sachs（Yahoo Finance、7/28）</a>、<a href="https://am.jpmorgan.com/ch/en/asset-management/per/insights/market-insights/market-updates/on-the-minds-of-investors/hyperscaler-debt-issuance-ai-buildout/" target="_blank" rel="noopener noreferrer">J.P. Morgan Asset Management（8/20）</a>、<a href="https://tbladvisory.com/20261222nkam/" target="_blank" rel="noopener noreferrer">12/22 市況</a></p></div></section>
+<section class=""><div class="wrap"><p class="kicker">判断の進め方</p><h2>市場の判定はまだ出ていない。3つの指標で見極める</h2>
+<table class="t"><tr><th>監視する指標</th><th>強気に傾くサイン</th><th>弱気に傾くサイン</th></tr>
+<tr><td>大手の設備投資計画と起債額</td><td>効率化が進んでも、計画を維持・増額</td><td>処理量が伸びているのに、計画を減額</td></tr>
+<tr><td>GPUのレンタル価格と稼働率</td><td>旧世代でも下がらない</td><td>旧世代から値崩れ</td></tr>
+<tr><td>ソフト企業の契約更新単価</td><td>AI機能を値上げに転嫁できる</td><td>利用者数の削減や値下げが広がる</td></tr></table>
+<div class="grid3" style="margin-top:1.2em"><div class="card"><h3>発表当日の市場</h3><p class="b">S&amp;P 500は0.66%高、半導体指数（SOX）は0.67%安。輸出規制法案や金利上昇も重なり、モデル発表の影響とは切り分けられない。</p></div>
+<div class="card"><h3>当部門への提案</h3><p class="b">過去の調査・分析業務を固定課題にし、Opus / Sonnet 5.6の<strong>品質と1件あたりの費用</strong>を実測する。</p></div>
+<div class="card"><h3>相場予測に使えるか</h3><p class="b">時期尚早。予測誤差が予測市場などの合意値より14.5%小さいとの発表は、<strong>Voyager候補モデル</strong>の過去検証で、売買収益の証拠ではない。</p></div></div>
+<p class="foot sources">本資料の作成にはAnthropicのClaude Opus 5.6を使用。論評対象と同一の製品であり、同社は上場企業である。出典：<a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-21" target="_blank" rel="noopener noreferrer">12/21 米国市場</a>、<a href="https://tbladvisory.com/20261222nkam/" target="_blank" rel="noopener noreferrer">12/22 市況</a>、<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI Voyager</a></p></div></section>
+<div class="dots"></div><div class="helpkey">↑↓ / PageUp・PageDown：ページ送り</div>
+<script>(function(){
+  var s=[].slice.call(document.querySelectorAll('section')),d=document.querySelector('.dots'),cur=0;
+  s.forEach(function(_,i){var e=document.createElement('i');e.onclick=function(){go(i);};d.appendChild(e);});
+  function paint(i){cur=i;[].forEach.call(d.children,function(e,j){e.classList.toggle('on',j===i);});d.classList.toggle('ondark',s[i].classList.contains('hero'));}
+  function go(i){i=Math.max(0,Math.min(s.length-1,i));s[i].scrollIntoView({behavior:'smooth'});}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)paint(s.indexOf(e.target));});},{threshold:.55});
+  s.forEach(function(x){io.observe(x);});
+  document.addEventListener('keydown',function(e){
+    var n={ArrowDown:cur+1,PageDown:cur+1,' ':cur+1,ArrowRight:cur+1,ArrowUp:cur-1,PageUp:cur-1,ArrowLeft:cur-1,Home:0,End:s.length-1}[e.key];
+    if(n!==undefined){e.preventDefault();go(n);}
+  });
+  var h=document.querySelector('.helpkey'),t;
+  function nudge(){h.classList.remove('hide');clearTimeout(t);t=setTimeout(function(){h.classList.add('hide');},5000);}
+  document.addEventListener('mousemove',nudge);nudge();paint(0);
+})();</script></body></html>
