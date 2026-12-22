@@ -1,0 +1,574 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最新AIモデル動向 ― 役員向けブリーフィング 2026年12月22日</title><style>
+/* =========================================================
+   完全オフライン。外部リソース参照ゼロ。
+   フォントはWindows/Mac標準搭載のもののみ。
+   投影前提のため文字サイズは vw と vh の小さい方に追従させ、
+   16:9 の短い画面でも1枚に収まるようにしている。
+   ========================================================= */
+:root{
+  --ink:#1d1d1f;
+  --ink-2:#6e6e73;
+  --line:#d2d2d7;
+  --bg:#ffffff;
+  --bg-2:#f5f5f7;
+  --blue:#0066cc;
+  --blue-soft:#b8d4f0;
+  --amber:#8a6d1f;
+  --amber-bg:#fdf9ef;
+  --amber-line:#d9b85c;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{
+  font-family:"Yu Gothic Medium","Yu Gothic",YuGothic,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+section{
+  height:100vh;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:3.4vh 5vw;
+  position:relative;
+  overflow:hidden;
+}
+.wrap{width:100%;max-width:1240px;}
+/* 行末に1文字だけ残る折り返しを避ける。語中で切りたくない語句は .nb で囲む */
+p,td,th,li{text-wrap:pretty;}
+.nb{white-space:nowrap;}
+.center{text-align:center;}
+
+/* ---------- タイポ ---------- */
+h2{
+  font-size:clamp(26px,min(3.15vw,5.35vh),52px);
+  line-height:1.25;
+  letter-spacing:-0.02em;
+  margin:0 0 .38em;
+  font-weight:700;
+}
+.kicker{
+  font-size:clamp(13px,min(1.12vw,1.9vh),19px);
+  letter-spacing:0.18em;
+  color:var(--ink-2);
+  margin:0 0 .6em;
+  font-weight:600;
+}
+.lead{font-size:clamp(16px,min(1.45vw,2.45vh),26px);line-height:1.65;color:var(--ink-2);margin:0;}
+.pop{color:var(--blue);}
+.tight{letter-spacing:-0.03em;}
+
+/* ---------- Hero ---------- */
+.hero{background:#000;color:#fff;}
+.hero .cover-title{
+  font-size:clamp(28px,min(4.6vw,7.8vh),82px);
+  font-weight:700;
+  letter-spacing:-0.035em;
+  line-height:1.2;
+  margin:0;
+}
+.hero .cover-lead{
+  font-size:clamp(15px,min(1.45vw,2.45vh),26px);
+  color:#a1a1a6;
+  margin:1.5em auto 0;
+  max-width:42em;
+  line-height:1.75;
+  font-weight:500;
+}
+.hero .q{
+  font-size:clamp(17px,min(1.82vw,3.1vh),32px);
+  color:#a1a1a6;font-weight:700;line-height:1.5;margin:0 0 1.2em;
+}
+/* 1枚目の引用。数字の主役を邪魔しないよう、罫線1本と小さめの字で置く */
+.hero .quote{max-width:46em;margin:2.7em auto 0;text-align:left;border-left:3px solid #3a3a42;padding-left:1.3em;}
+.hero .qt{font-size:clamp(13px,min(1.18vw,2vh),21px);color:#75757c;font-style:italic;line-height:1.65;margin:0;}
+.hero .qt em{color:#9a9aa2;}
+.hero .qs{font-size:clamp(16px,min(1.52vw,2.58vh),28px);color:#a1a1a6;line-height:1.6;margin:.7em 0 0;}
+.hero .qs strong{color:#fff;font-weight:700;}
+.hero .qcite{font-size:clamp(12px,min(1.05vw,1.78vh),19px);color:#6e6e73;margin:.6em 0 0;letter-spacing:.02em;}
+.hero .qcite strong{color:#8a8a90;font-weight:700;}
+.scrollhint{
+  position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);
+  color:#6e6e73;font-size:13px;letter-spacing:.1em;
+  animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+/* ---------- 汎用パーツ ---------- */
+.alt{background:var(--bg-2);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,36px);align-items:stretch;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(11px,1.5vw,24px);align-items:stretch;}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:clamp(12px,min(1.45vw,2.45vh),22px);
+}
+.card h3{font-size:clamp(16px,min(1.42vw,2.42vh),25px);margin:0 0 .6em;font-weight:700;}
+.card p{margin:0;font-size:clamp(14px,min(1.15vw,1.95vh),22px);line-height:1.7;color:var(--ink-2);}
+/* .card p より詳細度を上げる（これが無いと大きい数字が本文サイズに潰れる） */
+.big-num,.card p.big-num{
+  font-size:clamp(32px,min(4.3vw,7.3vh),72px);font-weight:700;letter-spacing:-0.03em;line-height:1;
+  color:var(--ink);
+}
+.unit{font-size:.42em;font-weight:600;color:var(--ink-2);margin-left:.15em;}
+.foot{
+  margin-top:.85em;font-size:clamp(12px,min(.95vw,1.6vh),18px);color:#86868b;line-height:1.7;
+}
+/* 入れ子カード（1枚に複数情報を載せる密度用） */
+.mini{padding:clamp(9px,min(1vw,1.7vh),15px);}
+.mini .big-num,.mini p.big-num{font-size:clamp(24px,min(3vw,5.1vh),48px);}
+.mini p{font-size:clamp(14px,min(1.2vw,2.05vh),22px);line-height:1.55;}
+
+/* ---------- ファネル図 ---------- */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px;margin:.8em 0 .3em;}
+.funnel-band{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#fff;font-weight:700;border-radius:9px;padding:10px 14px;width:100%;
+  font-size:clamp(13px,min(1.12vw,1.9vh),19px);line-height:1.35;
+  opacity:0;transform:translateY(10px) scaleX(.94);transform-origin:center;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.22,.9,.28,1);
+}
+.in .funnel-band{opacity:1;transform:translateY(0) scaleX(1);}
+.funnel-band small{display:block;font-weight:500;opacity:.85;font-size:.84em;margin-top:3px;}
+.funnel-arrow{color:var(--ink-2);font-size:13px;line-height:1;opacity:0;transition:opacity .4s ease .15s;}
+.in .funnel-arrow{opacity:1;}
+
+/* 大きい数字のカウントアップ */
+[data-count]{font-variant-numeric:tabular-nums;}
+
+/* ---------- バーチャート ---------- */
+.bars{display:flex;flex-direction:column;gap:clamp(7px,min(1vw,1.7vh),14px);}
+.bar{display:grid;grid-template-columns:minmax(120px,14vw) 1fr minmax(66px,6vw);align-items:center;gap:clamp(8px,1vw,16px);}
+.bar .nm{font-size:clamp(12px,min(1.08vw,1.85vh),19px);text-align:right;line-height:1.3;}
+.bar .nm small{display:block;color:var(--ink-2);font-size:.84em;font-weight:400;}
+.track{background:#e3e3e6;border-radius:99px;height:clamp(14px,min(1.7vw,2.9vh),28px);overflow:hidden;}
+.fill{
+  height:100%;border-radius:99px;background:var(--blue-soft);
+  width:0;transition:width 1.15s cubic-bezier(.22,.9,.28,1);
+}
+.fill.key{background:var(--blue);}
+.fill.nil{background:#9ea3ab;}
+/* 他社と横並びで比較できない数字は縞で区別する（同じ棒グラフに並べても混同させないため） */
+.fill.cond{background:repeating-linear-gradient(135deg,var(--blue) 0 6px,#6ea8e4 6px 12px);}
+/* 満点＝基準点の行。実測値ではないので塗らず、破線の枠だけで示す */
+    .bar.ref .track{background:transparent;border:1px dashed #b9b9c0;}
+    .bar.ref .nm,.bar.ref .vl{color:var(--ink-2);font-weight:500;}
+    /* Astra の2行を強調（この2本が本題なので、他社・人間の行と差をつける） */
+.bar.hl{background:rgba(0,102,204,.07);border-radius:9px;padding:5px 7px;margin:-5px -7px;}
+.bar.hl .nm{font-weight:700;color:var(--ink);}
+.bar.hl .nm small{color:var(--blue);font-weight:600;}
+.bar.hl .vl{color:var(--blue);}
+.bar .vl{font-size:clamp(15px,min(1.28vw,2.18vh),24px);font-weight:700;white-space:nowrap;}
+.in .fill{width:var(--w);}
+/* 半カラムに収める圧縮版 */
+.bars.compact .bar{grid-template-columns:minmax(80px,8vw) 1fr minmax(50px,4.6vw);gap:8px;}
+.bars.compact .nm{font-size:clamp(11px,min(.95vw,1.62vh),17px);}
+.bars.compact .vl{font-size:clamp(13px,min(1.12vw,1.92vh),21px);}
+.bars.compact .track{height:clamp(12px,min(1.4vw,2.4vh),22px);}
+
+/* ---------- 比較テーブル ---------- */
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,min(1.1vw,1.88vh),21px);}
+th,td{padding:.5em .4em;border-bottom:1px solid var(--line);text-align:right;}
+th:first-child,td:first-child{text-align:left;}
+th{font-size:.85em;color:var(--ink-2);font-weight:600;border-bottom:1.5px solid #b9b9be;}
+td.g{color:var(--blue);font-weight:700;}
+/* 表内の見出し行（知識／自律作業の区切り） */
+tr.grp td{
+  font-size:.85em;font-weight:700;color:var(--ink-2);
+  padding-top:.95em;border-bottom:1px solid var(--line);text-align:left;
+}
+tr.grp td .hint2{font-weight:600;}
+/* 英語の評価名だけでは伝わらないため、下に日本語の補足を添える */
+td small,th small{display:block;color:var(--ink-2);font-size:.8em;font-weight:400;line-height:1.3;margin-top:.15em;}
+.tag{
+  display:inline-block;border:1px solid var(--line);border-radius:99px;
+  padding:.3em .85em;font-size:clamp(12px,min(1.05vw,1.8vh),19px);color:var(--ink-2);margin:.18em .2em;
+}
+
+/* ---------- 動画 ---------- */
+.vid{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
+  background:#111;border:1px solid #2a2a2e;
+}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.vid .hint{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  color:#8a8a90;font-size:clamp(12px,min(1.05vw,1.8vh),18px);line-height:1.9;text-align:center;padding:1em;
+}
+.vid .hint code{background:#1e1e22;color:#c9c9cf;padding:.15em .5em;border-radius:5px;font-size:.95em;}
+.caption{margin-top:.7em;font-size:clamp(14px,min(1.2vw,2.05vh),22px);line-height:1.55;}
+
+/* ---------- 制約セクション（トーン切替） ---------- */
+.warn{background:#17171a;color:#f5f5f7;}
+.warn h2{color:#fff;}
+.warn .kicker{color:#c8a24a;}
+.warn .card{background:#212126;border-color:#35353c;}
+.warn .card h3{color:#e8c979;}
+.warn .card p{color:#a1a1a6;}
+.warn .big-num,.warn .card p.big-num{color:#fff;}
+.warn .unit{color:#8a8a90;}
+.warn .foot{color:#75757c;}
+.warn .lead{color:#c7c7cc;}
+
+/* 制約カード内のミニ単価グラフ（暗色地） */
+.warn .track{background:#35353c;}
+.warn .fill{background:#5f5f68;}
+.warn .fill.key{background:#e8c979;}
+.warn .bar .nm{color:#a1a1a6;}
+.warn .bar .vl{color:#c7c7cc;}
+.warn .bar.hl .nm,.warn .bar.hl .vl{color:#fff;}
+.warn .bars.mini2 .bar{grid-template-columns:minmax(96px,9.5vw) 1fr minmax(42px,4vw);gap:7px;}
+.warn .bars.mini2 .nm{font-size:clamp(10px,min(.86vw,1.46vh),15px);line-height:1.25;}
+.warn .bars.mini2 .vl{font-size:clamp(11px,min(.94vw,1.6vh),16px);}
+.warn .bars.mini2 .track{height:clamp(9px,min(1.02vw,1.74vh),16px);}
+.warn .bars.mini2{gap:clamp(5px,.72vh,9px);}
+
+/* ---------- 予測セクション（意図的に未完成な見た目） ---------- */
+.fc .card.dash{border:2px dashed #b0b0b6;background:#fafafa;box-shadow:none;}
+.fc .card.dash h3{color:var(--ink-2);}
+.badge{
+  display:inline-block;background:#6e6e73;color:#fff;border-radius:7px;
+  padding:.24em .9em;font-size:clamp(12px,min(1.05vw,1.8vh),19px);font-weight:700;letter-spacing:.1em;
+  margin-bottom:.7em;
+}
+/* 62.7% と 99.9% の測り方の違いを説明する注記 */
+.numnote{
+  border:1px solid var(--line);border-radius:12px;background:var(--bg-2);
+  padding:clamp(9px,min(1.05vw,1.8vh),16px) clamp(12px,1.4vw,20px);
+  margin-top:clamp(7px,1.1vh,13px);
+}
+.numnote p{margin:0;font-size:clamp(12px,min(1.08vw,1.85vh),19px);line-height:1.7;color:var(--ink-2);}
+.numnote strong{color:var(--ink);}
+.numnote .k{color:var(--blue);font-weight:700;}
+
+/* 「予測ではなく事実」の枠。年月を左に揃えて並べ、進み方の速さを見せる */
+.factbox p{color:var(--ink);margin-top:.36em;}
+.factbox p:first-child{margin-top:0;}
+.factbox .when{color:var(--blue);font-weight:700;margin-right:.4em;}
+.factbox .cav{color:var(--ink-2);font-size:.9em;margin-top:.55em;line-height:1.55;}
+
+/* 締めの黒帯（冒頭の黒画面と呼応させる） */
+.closer{
+  background:#17171a;color:#fff;border-radius:14px;text-align:center;
+  padding:clamp(10px,min(1.28vw,2.2vh),20px) 1.2em;margin-top:clamp(8px,1.1vh,16px);
+}
+/* 締めが本発表のまとめであることを明示するラベル */
+.closer .clabel{display:inline-block;border:1px solid #4a4a51;border-radius:99px;padding:.3em 1.1em;font-size:clamp(11px,min(.95vw,1.62vh),17px);color:#c7c7cc;letter-spacing:.2em;font-weight:700;margin:0 0 .75em;line-height:1.2;}
+.closer p{margin:0;font-weight:700;line-height:1.45;font-size:clamp(18px,min(2.05vw,3.5vh),36px);}
+/* 締めは「変わらなかった側」と「変わった側」を対比させる */
+.closer .c1{font-size:clamp(13px,min(1.18vw,2vh),21px);color:#a1a1a6;font-weight:600;}
+.closer .c2{font-size:clamp(17px,min(1.85vw,3.15vh),32px);margin-top:.35em;}
+.closer .c3{font-size:clamp(15px,min(1.58vw,2.7vh),28px);margin-top:.5em;color:#c7c7cc;}
+/* 締めの但し書き。6枚目の制約と同じ琥珀で呼応させる */
+.closer .cnote{margin-top:.8em;padding-top:.7em;border-top:1px solid #35353c;}
+.closer .c4{font-size:clamp(12px,min(1.2vw,2.05vh),21px);color:#8a8a90;font-weight:600;}
+.closer .c5{font-size:clamp(14px,min(1.48vw,2.5vh),26px);color:#a1a1a6;font-weight:600;margin-top:.5em;line-height:1.6;}
+.closer .num{font-size:.72em;font-weight:600;color:#8a8a90;margin-left:.4em;}
+
+/* ---------- 進行ドット ---------- */
+.dots{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:11px;z-index:50;
+}
+.dots i{
+  width:7px;height:7px;border-radius:50%;background:#c7c7cc;display:block;
+  transition:.35s;cursor:pointer;
+}
+.dots i.on{background:var(--blue);transform:scale(1.55);}
+.dots.ondark i{background:#4a4a51;}
+.dots.ondark i.on{background:#fff;}
+
+/* ---------- 発表者ノート（既定OFF / Nキー） ---------- */
+#notes{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+  background:rgba(12,12,14,.95);color:#e8e8ed;padding:18px 26px;
+  font-size:15px;line-height:1.75;max-height:38vh;overflow:auto;
+  border-top:2px solid var(--blue);
+}
+#notes.show{display:block;}
+#notes b{color:#7ab5f0;}
+#notes .qa{display:block;margin-top:.7em;padding-top:.6em;border-top:1px solid #3a3a42;color:#9a9aa2;font-size:.93em;}
+/* 操作ヒントは投影中に映り込まないよう数秒で消す（マウスを動かすと再表示） */
+.helpkey{
+  position:fixed;left:16px;bottom:14px;z-index:55;color:#b8b8be;font-size:11.5px;
+  letter-spacing:.04em;transition:opacity .8s;pointer-events:none;
+}
+.helpkey.hide{opacity:0;}
+
+/* ---------- 印刷（PDFバックアップ用） ---------- */
+@media print{
+  body{overflow:visible;scroll-snap-type:none;}
+  section{height:auto;min-height:0;page-break-after:always;padding:26px 30px;}
+  .scrollhint,.dots,#notes,.helpkey{display:none!important;}
+  .hero,.warn{background:#fff!important;color:#000!important;}
+  .hero .huge,.hero .q,.warn h2,.warn .big-num{color:#000!important;}
+  .hero .sub,.hero .ctx,.warn .card p,.warn .lead{color:#444!important;}
+  .warn .card{background:#fff!important;border-color:#999!important;}
+  .closer{background:#fff!important;color:#000!important;border:1.5px solid #999;}
+  .closer p{color:#000!important;}
+  .fill{width:var(--w)!important;transition:none!important;}
+  .funnel-band,.funnel-arrow{opacity:1!important;transform:none!important;transition:none!important;}
+}
+@media (max-width:900px){
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .bar{grid-template-columns:110px 1fr 58px;}
+}
+
+
+/* 2026-12-22: report layouts; palette and navigation from executive briefing */
+section{padding:4vh 5.5vw;}
+.wrap{max-width:1300px;}
+.cover-kicker{font-size:clamp(15px,min(1.55vw,2.8vh),28px);letter-spacing:.15em;color:#8c8c92;margin:0 0 1.7em;font-weight:600}
+.date{font-size:clamp(13px,min(1.17vw,2vh),20px);color:#85858b;margin:3em 0 0;font-style:italic}
+.sources{font-size:clamp(11px,min(.95vw,1.6vh),17px);margin-top:1.1em;color:#6e6e73;line-height:1.55}
+.sources a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.warn .sources,.warn .sources a{color:#b8b8bc;}
+.paneltitle{font-size:clamp(16px,min(1.42vw,2.4vh),24px);margin:0 0 .7em;padding-bottom:.4em;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(18px,2.5vw,40px);align-items:start}
+.timeline{margin-top:1.2em;border-top:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:85px 140px minmax(0,1fr) 145px;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:clamp(8px,1.15vh,12px) 14px;font-size:clamp(14px,min(1.45vw,2.45vh),24px)}
+.trow small{display:block;font-size:.73em;color:var(--ink-2);line-height:1.4;margin-top:.15em}
+.trow .when{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:700}.company{font-weight:700;font-size:.9em}.google{color:#356abc}.openai{color:#167956}.anthropic{color:#bf5a38}
+.type{justify-self:end;font-size:.8em;color:var(--ink-2);font-weight:600}
+.hlrow{background:#eff6fd}.limit{color:#8a6d1f;}
+.takeaway{font-size:clamp(18px,min(1.7vw,2.9vh),29px);font-weight:700;text-align:center;margin:1.1em 0 .3em;color:var(--ink)}
+.cmp{font-size:clamp(13px,min(1.26vw,2.13vh),22px);font-variant-numeric:tabular-nums}
+.cmp td,.cmp th{padding:.65em .45em}.cmp .strongrow{background:#e7f2ff}.cmp td:first-child{font-weight:600}
+.cost td,.cost th{padding:.68em .45em}
+.bars{gap:clamp(8px,1.7vh,15px)}.bar{grid-template-columns:minmax(130px,12vw) 1fr minmax(45px,4.6vw)}.bar .nm{text-align:left;font-size:clamp(13px,min(1.15vw,1.94vh),20px)}
+.fill,.in .fill{width:var(--w);transition:none}
+.metricpair{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center;margin:1.2em 0}
+.metricpair .big-num{font-size:clamp(25px,min(3.18vw,5.4vh),54px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.metricpair p{margin-top:.38em;color:var(--ink-2);font-size:clamp(13px,min(1.05vw,1.8vh),18px)}
+.flowline{display:flex;align-items:center;gap:8px;margin:1.4em 0;}
+.node{width:30%;text-align:center;background:#f5f5f7;border:1px solid var(--line);border-radius:8px;padding:13px 7px;font-weight:600;font-size:clamp(12px,min(1.06vw,1.8vh),18px);line-height:1.4}
+.flowarr{font-size:clamp(13px,min(1.1vw,2vh),20px);color:var(--ink-2)}
+.keynode{background:#e7f2ff;color:var(--blue);border-color:#b8d4f0}
+.duplex{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:10px;margin:1.4em 0 1.1em}
+.person{border:1px solid var(--line);border-radius:9px;text-align:center;padding:14px 7px;font-size:clamp(16px,min(1.45vw,2.45vh),24px)}
+.person small{display:block;font-size:.62em;margin-top:.35em;font-weight:500;color:var(--ink-2)}
+.duplexlines{font-size:clamp(11px,min(.91vw,1.55vh),16px);color:var(--blue);font-weight:600;text-align:center;line-height:2}
+.duplexlines div{border-bottom:2px solid var(--blue-soft)}
+.labeltxt{margin:0 0 .85em!important;font-size:clamp(14px,min(1.27vw,2.16vh),22px)!important;line-height:1.55!important;color:var(--ink)!important}
+.warn .labeltxt{color:#e7e7ed!important}
+.warn .card{padding:clamp(15px,1.6vw,26px)}
+.warn .card.dashed{border:2px dashed #8c7a5a}
+.warn .rankline{display:grid;grid-template-columns:63px 1fr 52px;align-items:center;padding:12px 0;border-bottom:1px solid #424249;gap:12px;color:#c7c7cc;font-size:clamp(14px,min(1.18vw,2vh),21px)}
+.warn .rankline strong{color:#fff}.warn .rankline .score{color:#e8c979;font-size:1.6em;font-weight:700;text-align:right}
+.warn .card .caption{margin:.8em 0}
+.hero .cover-title{font-size:clamp(30px,min(5.4vw,9.2vh),100px)}
+.hero .cover-lead{max-width:48em;font-size:clamp(17px,min(1.7vw,2.9vh),28px)}
+@media (max-width:900px){.grid2,.grid3,.split{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.trow{grid-template-columns:60px 100px 1fr 100px;gap:8px}}
+@media print{
+ @page{size:16in 9in;margin:0;}
+ html,body{width:16in;height:auto;background:#fff;overflow:visible}
+ section{width:16in;height:9in;min-height:9in;max-height:9in;padding:.38in .82in;page-break-after:always;break-after:page;overflow:hidden;}
+ section:last-of-type{page-break-after:auto;break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero{background:#000!important;color:white!important}
+ .hero .cover-title{color:white!important}
+ .warn{background:#17171a!important;color:#f5f5f7!important}
+ .warn h2,.warn .big-num{color:white!important}
+ .warn .card{background:#212126!important;border-color:#35353c!important}
+ .warn .card p,.warn .lead{color:#c7c7cc!important}
+ .warn .card.dashed{border-color:#8c7a5a!important}
+ .warn .labeltxt{color:#e7e7ed!important}
+ .closer{background:#17171a!important;color:#fff!important;border:0}
+ .closer p{color:#fff!important}
+ .fill{width:var(--w)!important}
+}
+</style></head><body>
+<section class="hero" data-title="AIの能力境界が、再び広がった" data-note="&lt;b&gt;【約30秒】&lt;/b&gt; 今週にかけてGoogle、Anthropic、OpenAIから相次いでモデルの発表がありました。約1週間で何が変わったのかを、性能、業務コスト、最先端モデルの3点からご説明します。特に、日常業務のコストが下がる一方、これまで難しかった研究開発にもAIが使われ始めている点が重要です。"><div class="wrap center">
+<p class="cover-kicker">最新AIモデル動向</p><h1 class="cover-title">AIの能力境界が<br>再び広がった</h1>
+<p class="cover-lead">一般利用モデルの高性能化・低コスト化と、<br>研究開発向け最先端モデルの登場</p>
+<p class="date">2026年12月22日　｜　対象期間：12月15日〜22日</p>
+</div><div class="scrollhint">↓</div></section>
+<section class="" data-title="約1週間で3社が10モデルを発表・公開" data-note="&lt;b&gt;【約40秒】&lt;/b&gt; 12月15日からの約1週間に、3社から確認できたモデルは10種類です。ここでは音声モデルの派生版と限定提供も数えています。全部が通常のチャット用というわけではありません。大量文書の判定、自然な対話、汎用業務、研究開発と、用途に応じた分化が進んでいます。まずは汎用モデルの比較です。"><div class="wrap">
+<p class="kicker">12月15日〜22日（発表元の現地日付）</p><h2>約1週間で3社が10モデルを発表・公開</h2>
+<div class="timeline">
+<div class="trow"><div class="when">12/15</div><div class="company google">Google</div><div><strong>Gemini Decision 2</strong><small>大量の分類・判定に特化</small></div><div class="type">判定</div></div>
+<div class="trow"><div class="when">12/16</div><div class="company google">Google</div><div><strong>Gemini Live 1 / Live Duplex 1</strong><small>リアルタイムの対話と映像理解</small></div><div class="type">音声・映像</div></div>
+<div class="trow"><div class="when">12/18</div><div class="company google">Google</div><div><strong>Gemini Helium</strong><small>高頻度業務の低コスト化</small></div><div class="type">汎用</div></div>
+<div class="trow"><div class="when">12/18</div><div class="company openai">OpenAI</div><div><strong>GPT-Live-1.2 / Quip</strong><small>リアルタイム対話（Quipは音声のみ）</small></div><div class="type">音声・映像</div></div>
+<div class="trow hlrow"><div class="when">12/21</div><div class="company anthropic">Anthropic</div><div><strong>Claude Opus 5.6 / Sonnet 5.6</strong><small>開発・知識業務の高性能化</small></div><div class="type">汎用</div></div>
+<div class="trow hlrow"><div class="when">12/21</div><div class="company openai">OpenAI</div><div><strong>GPT-Ada / GPT-6.2 Cyber</strong><small>工学・研究開発 ／ セキュリティ特化</small></div><div class="type limit">限定提供</div></div>
+</div>
+<p class="takeaway">汎用モデルの進化に加え、用途ごとの専用モデルが増えている</p>
+<p class="foot sources">派生モデル・限定提供を含む確認数。出典：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google Decision 2</a>、<a href="https://blog.google/intl/ja-jp/company-news/technology/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">Live</a>、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">Helium</a>、<a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener noreferrer">OpenAI Live</a>、<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic 5.6</a>、<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">Voyager</a>、<a href="https://www.reuters.com/business/retail-consumer/openai-offers-select-firms-access-powerful-internal-ai-models-days-after-agents-2026-12-21/" target="_blank" rel="noopener noreferrer">Reuters (Cyber)</a></p></div></section>
+<section class="alt" data-title="Opus 5.6が従来の上位モデルを超えた" data-note="&lt;b&gt;【約50秒】&lt;/b&gt; 今回最も目立つのはOpus 5.6です。汎用知能の指標では前モデル55から65に伸びました。しかも、11月に発表された上位のFable 5.2の62を超えています。右側はコーディングの評価で、ここでもOpus 5.6とSonnet 5.6は非常に高い水準です。一方で、これらの評価は推論条件や得意領域が異なるので、単純に全業務で勝ったという意味ではありません。"><div class="wrap">
+<p class="kicker">Anthropic 12月21日</p><h2>Opus 5.6が従来の上位モデルを超えた</h2>
+<p class="lead">汎用知能の評価でも、ソフトウェア開発の評価でも大きく改善</p>
+<div class="split" style="margin-top:1.1em">
+<div><h3 class="paneltitle">汎用知能スコア（AA Index v5.1）</h3>
+<div class="bars"><div class="bar hl"><div class="nm">Opus 5.6</div><div class="track"><div class="fill key" style="--w:92.85714285714286%"></div></div><div class="vl">65</div></div><div class="bar "><div class="nm">Fable 5.2</div><div class="track"><div class="fill " style="--w:88.57142857142857%"></div></div><div class="vl">62</div></div><div class="bar "><div class="nm">GPT-6.3 Astra</div><div class="track"><div class="fill " style="--w:87.14285714285714%"></div></div><div class="vl">61</div></div><div class="bar hl"><div class="nm">Sonnet 5.6</div><div class="track"><div class="fill key" style="--w:84.28571428571429%"></div></div><div class="vl">59</div></div><div class="bar "><div class="nm">Gemini 4 Neon</div><div class="track"><div class="fill " style="--w:84.28571428571429%"></div></div><div class="vl">59</div></div><div class="bar "><div class="nm">Opus 5.5 / Helium</div><div class="track"><div class="fill " style="--w:78.57142857142857%"></div></div><div class="vl">55</div></div><div class="bar "><div class="nm">Sonnet 5.5</div><div class="track"><div class="fill " style="--w:74.28571428571429%"></div></div><div class="vl">52</div></div></div>
+</div>
+<div>
+<h3 class="paneltitle">コーディングの評価（%）</h3>
+<table class="cmp"><thead><tr><th>モデル</th><th>FrontierCode<small>複雑な開発</small></th><th>Terminal-Bench<small>実行環境での作業</small></th></tr></thead><tbody>
+<tr class="strongrow"><td>Opus 5.6</td><td class="g">57.6</td><td class="g">73.0</td></tr>
+<tr><td>Fable 5.2</td><td>50.2</td><td>68.0</td></tr>
+<tr><td>Opus 5.5</td><td>47.3</td><td>69.2</td></tr>
+<tr class="strongrow"><td>Sonnet 5.6</td><td class="g">52.1</td><td class="g">67.9</td></tr>
+<tr><td>GPT-6.3 Astra</td><td>44.1</td><td>67.3</td></tr>
+<tr><td>Gemini Helium</td><td>37.0</td><td>60.0</td></tr>
+</tbody></table></div></div>
+<div class="numnote"><p><strong>注目点：</strong> 複雑な開発作業の評価でも従来の上位モデルを上回った。ただし、全領域でFableより優れているとは限らない。</p></div>
+<p class="foot sources">AA Indexは複数評価を統合した指数（正答率ではない）。各評価は主に最高推論設定、モデルごとに推論量・実行条件は異なる。出典：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic公式比較表</a>、<a href="https://artificialanalysis.ai/models/comparisons" target="_blank" rel="noopener noreferrer">Artificial Analysis</a></p></div></section>
+<section class="" data-title="高い能力をより低い費用で使える" data-note="&lt;b&gt;【約55秒】&lt;/b&gt; 次は経済性です。Opus 5.6は前モデルと同じ価格ですが、Fableの半額で、いくつかの評価ではより高い点数が出ています。またGoogleはHeliumという高速・低価格モデルを発表し、同等の知能で出力トークンを40%以上減らし、社内のコーディング評価では費用を20から30%減らしたと報告しています。同じ金額でできることが増えています。ただし実際の業務では、再試行や推論量で費用が動くため、単価でなく1件の完了コストで比較すべきです。"><div class="wrap">
+<p class="kicker">モデル選択の変化</p><h2>高い能力をより低い費用で使える</h2>
+<p class="lead">モデルの能力だけでなく、1件の業務を完了させる費用が重要</p>
+<div class="split" style="margin-top:1em">
+<div>
+<h3 class="paneltitle">公表API単価（USD / 100万トークン）</h3>
+<table class="cmp cost"><thead><tr><th>モデル</th><th>入力</th><th>出力</th><th>AA指数</th></tr></thead><tbody>
+<tr><td>GPT-6.3 Astra</td><td>$8</td><td>$40</td><td>61</td></tr>
+<tr><td>Fable 5.2</td><td>$8</td><td>$40</td><td>62</td></tr>
+<tr class="strongrow"><td>Opus 5.6</td><td class="g">$4</td><td class="g">$20</td><td class="g">65</td></tr>
+<tr><td>Sonnet 5.6</td><td>$2</td><td>$10</td><td>59</td></tr>
+<tr class="strongrow"><td>Gemini Helium</td><td class="g">$1.50</td><td class="g">$7.50</td><td>55</td></tr>
+</tbody></table>
+<p class="caption">Opus 5.6は前世代と同じ単価。Fable 5.2の<strong class="pop">半額</strong>で、複数評価で上回る。</p>
+</div>
+<div class="card" style="border-color:var(--blue)"><h3>Gemini Helium：業務を大量に回す</h3>
+<div class="metricpair"><div><span class="big-num pop">40%+</span><p>出力トークン削減</p></div><div><span class="big-num pop">20〜30%</span><p>開発費用削減</p></div></div>
+<p class="caption" style="border-top:1px solid var(--line);padding-top:.8em">前モデルHydrogenに対し、同等の知能水準で少ないトークン。開発費用はGoogle社内評価（中程度の推論設定）。</p>
+</div></div>
+<div class="numnote"><p><strong>注意：</strong> 最終費用はトークン数、再試行、ツール利用などで変わる。単価が同じでも実行費用は同じとは限らない。</p></div>
+<p class="foot sources">標準のテキストAPI単価。Astraは長文入力等で別料金。出典：<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic</a>、<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Fable</a>、<a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">OpenAI API</a>、<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">Google Helium</a></p></div></section>
+<section class="alt" data-title="対話以外の専用モデルも実用域を広げる" data-note="&lt;b&gt;【約45秒】&lt;/b&gt; もう一つは用途特化です。Decision 2は文章を生成せず、指定した基準に対する確率スコアを返します。たとえば大量のニュースを分類するような処理で、実用性が上がりそうです。もう一方ではGoogleとOpenAIが、話しながら映像も理解し続けるモデルを発表しました。会話の順番を待つAIから、共同で作業しながら状況に反応するAIに近づきます。これらの利用例は当社での効果を実測したものではなく、検証候補です。"><div class="wrap">
+<p class="kicker">Google / OpenAI</p><h2>対話以外の専用モデルも実用域を広げる</h2>
+<div class="grid2" style="margin-top:1.3em">
+<div class="card"><h3>判定・分類　Gemini Decision 2</h3>
+<div class="flowline"><div class="node">文書・画像<br>音声・動画</div><span class="flowarr">→</span><div class="node">質問・判定基準</div><span class="flowarr">→</span><div class="node keynode">確率スコア</div></div>
+<div class="metricpair"><div><span class="big-num pop">120–170<span class="unit">ms</span></span><p>API応答時間</p></div><div><span class="big-num pop">$0.10</span><p>入力100万トークン</p></div></div>
+<p>出力トークンの課金なし。大量のニュースや文書を同じ基準で判定する用途に適する可能性。</p></div>
+<div class="card"><h3>映像・音声　リアルタイム対話モデル</h3>
+<div class="duplex"><div class="person"><strong>人間</strong><small>話す、画面を見せる</small></div><div class="duplexlines"><div>映像・音声　→</div><div>←　音声応答</div></div><div class="person keynode"><strong>AI</strong><small>見る、聞く、話す</small></div></div>
+<p class="labeltxt"><strong>12/16</strong> Gemini Live Duplex 1</p><p class="labeltxt"><strong>12/18</strong> GPT-Live-1.2</p>
+<p class="caption">AIが話している最中も映像・音声を処理し、状況の変化に即応。画面共有での操作支援・案内など。</p></div></div>
+<p class="foot sources">Decision 2の遅延はGoogle公表値。Duplex 1は主に英語向け最適化。GPT-Live-1.2 Quipは音声のみ。出典：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google Decision 2</a>、<a href="https://blog.google/intl/ja-jp/company-news/technology/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">Gemini Live</a>、<a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener noreferrer">GPT-Live-1.2</a>、<a href="https://deploymentsafety.openai.com/gpt-live-1-2/alignment" target="_blank" rel="noopener noreferrer">System Card</a></p></div></section>
+<section class="" data-title="GPT-Adaは研究開発そのものに関与" data-note="&lt;b&gt;【約60秒】&lt;/b&gt; ここからは最先端の話です。OpenAIはGPT-Adaを招待制で公開しました。左はCPUを仕様から設計し、性能をシミュレーションした結果です。合格した設計の推定性能は基準の5倍で、GPT-6.3 Astraでは2.1倍でした。実機の測定ではありません。右はJavaScriptエンジンの開発例で、約70体のエージェントを並列に動かし、2日で37万行超のコードとテストを作りました。最終調整には複数モデルも使用しています。大量の計算資源を使った事例ですが、設計判断を含めて大規模な仕事を進める力が伸びていることが分かります。物理学でも人間と共同の研究成果が出ています。"><div class="wrap">
+<p class="kicker">OpenAI 12月21日　Voyager（招待制）</p><h2>GPT-Adaは研究開発そのものに関与</h2>
+<p class="lead">高度な課題で設計・実行・検証を繰り返し、成果物を作る</p>
+<div class="split" style="margin-top:1em">
+<div><h3 class="paneltitle">AIが設計した64bit RISC-V CPUの推定性能</h3>
+<div class="bars"><div class="bar "><div class="nm">基準CPU</div><div class="track"><div class="fill " style="--w:20%"></div></div><div class="vl">1倍</div></div><div class="bar "><div class="nm">GPT-6.2 Astra</div><div class="track"><div class="fill " style="--w:32%"></div></div><div class="vl">1.6倍</div></div><div class="bar "><div class="nm">GPT-6.3 Astra</div><div class="track"><div class="fill " style="--w:42.00000000000001%"></div></div><div class="vl">2.1倍</div></div><div class="bar hl"><div class="nm">GPT-Ada</div><div class="track"><div class="fill key" style="--w:100%"></div></div><div class="vl">5倍</div></div></div>
+<p class="caption">面積制約などを満たした設計の平均推定処理性能。シミュレーションでの評価で、製造したCPUの測定値ではない。</p>
+</div>
+<div class="card"><h3>自律的なソフトウェア開発</h3><div class="metricpair"><div><span class="big-num pop">2<span class="unit">日</span></span><p>開発期間</p></div><div><span class="big-num pop">37.5<span class="unit">万行超</span></span><p>コード・テスト</p></div></div>
+<p class="caption">エンジニア1名が方向付けし、同時に約70体のエージェントでJavaScriptエンジンを開発。適合性テスト通過率98%超（最終調整には複数モデルを使用）。</p>
+<p class="caption">ほかにも物理学者と協働し、宇宙論・素粒子物理の研究を前進（2件のプレプリント）。</p></div></div>
+<div class="numnote"><p><strong>重要：</strong> 半導体やソフトウェアの改善はAI自体の発展にも寄与し得る。これらは高計算資源を使った個別の成果で、全業務の性能を保証しない。</p></div>
+<p class="foot sources">出典：<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI Voyager</a>、<a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">GPT-Adaによる物理学研究</a>、<a href="https://epoch.ai/models/gpt-ada" target="_blank" rel="noopener noreferrer">Epoch AI外部評価</a>。一般向けAPI価格・パラメータ数は未公表。</p></div></section>
+<section class="warn" data-title="一般公開モデルと内部の最先端モデルに差が生まれる" data-note="&lt;b&gt;【約55秒】&lt;/b&gt; 最後の技術的な論点です。従来の上位モデルFableは5.2のまま、一般向けのOpusが複数の評価でこれを上回りました。次世代Fableが存在していて公開を待っている、というのは考えられますが、確認された事実ではありません。ただし、Anthropicは実際に安全対策でOpusの公開を遅らせ、公開モデルの一部LLM研究能力の向上を意図的に抑えています。内部研究モデルに同じ制限はないとも明言しています。GPT-Adaも招待制です。公開モデルの性能と、企業内で開発されている技術の最先端は、必ずしも同じではなくなっています。"><div class="wrap">
+<p class="kicker">利用できる能力と研究開発中の能力</p><h2>公開モデルと内部の最先端モデルに差が生まれる</h2>
+<div class="grid2" style="margin-top:1.2em">
+<div class="card"><h3>確認できている事実</h3>
+<p class="labeltxt" style="color:#fff"><strong>OpenAI：</strong> GPT-Adaは一般向けChatGPTでは未公開。Voyagerで選定企業・研究機関に限定提供。</p>
+<p class="labeltxt" style="color:#fff"><strong>Anthropic：</strong> Opus 5.6の公開を安全対策のため遅らせた。一部のLLM研究・暗号研究等を制限。</p>
+<p class="labeltxt" style="color:#fff">一般公開モデルのLLM研究能力の向上を抑える訓練変更を公表。<strong style="color:#e8c979">内部研究モデルに同じ制限はない。</strong></p>
+</div>
+<div class="card dashed"><h3>今後の注目点（仮説）</h3>
+<div class="rankline"><span>11/9</span><strong>Fable 5.2</strong><span class="score">62</span></div><div class="rankline"><span>12/21</span><strong>Opus 5.6</strong><span class="score">65</span></div>
+<p class="caption">Fableは従来上位だったが、今回OpusがAA指数で上回った。次世代Fable / Mythosの一般提供時期・性能は未発表。</p>
+<p class="labeltxt" style="color:#fff">公開版だけを追うと、技術の最先端を過小評価する可能性がある。</p>
+</div></div>
+<p class="takeaway" style="color:#fff">能力の水準と、組織として利用できる範囲は別に把握する</p>
+<p class="foot sources">出典：<a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">OpenAI Voyager</a>、<a href="https://deploymentsafety.openai.com/gpt-ada" target="_blank" rel="noopener noreferrer">GPT-Ada System Card</a>、<a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic Opus 5.6</a>、<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">AI研究の安全対策 (12/18)</a>、<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">Fable 5.2 (11/9)</a></p></div></section>
+<section class="alt" data-title="業務評価の対象を広げ、実測で導入判断する" data-note="&lt;b&gt;【約45秒】&lt;/b&gt; まとめます。今回の発表は単にモデルの順位が入れ替わったという話ではありません。既存業務では、同じ品質をより安く実現できる可能性があります。新たな専用モデルで文書分類などを検討でき、高難度の研究開発にもAIが関与し始めています。これまで検討して見送った業務も、改めて固定の評価課題で試す価値があると考えます。もちろん、規程、権限、情報管理、成果物の検証は引き続き人間側の責任です。以上です。"><div class="wrap">
+<p class="kicker">本日のまとめ</p><h2>業務評価の対象を広げ、実測で導入判断する</h2>
+<div class="grid3" style="margin-top:1.2em">
+<div class="card"><h3>① 既存業務の費用削減</h3><p class="labeltxt">Sonnet 5.6 / Helium</p><p>既存の開発支援・レポート作成を同じ課題で再評価。速度・品質・完了費用を比較。</p></div>
+<div class="card"><h3>② 新しい自動化候補</h3><p class="labeltxt">Decision 2 / Live</p><p>ニュース分類、文書確認、画面共有による操作支援など。個別業務で適合性を確認。</p></div>
+<div class="card"><h3>③ 研究開発の変化を監視</h3><p class="labeltxt">GPT-Ada / Fableの後続</p><p>モデル開発・数理研究・技術設計への影響。実際に使える条件と能力を分けて追う。</p></div>
+</div>
+<div class="numnote"><p><strong>導入時の共通条件：</strong> 利用可能モデル・データ取扱い・権限を確認し、過去データと固定の正解基準で検証。費用、時間、品質、安全性を測定する。機密情報や本番システムへのアクセスは承認範囲内で扱う。</p></div>
+<div class="closer"><p class="c2">既存業務を安くする機会と、従来は難しかった業務を任せる機会が同時に広がった</p><p class="c3">導入の可否は、業務ごとの検証と制度・権限の確認で決める</p></div>
+<p class="foot sources">業務名・評価方針は本報告の提案であり、社内実測・承認済みの結果ではない。</p></div></section>
+<div class="dots" id="dots"></div><div id="notes"></div><div class="helpkey">↑↓ / PageUp・PageDown：ページ送り　　N：発表者ノート</div><script>
+(function(){
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var dots = document.getElementById('dots');
+  var notes = document.getElementById('notes');
+  var cur = 0;
+
+  // 進行ドット
+  secs.forEach(function(s,i){
+    var d = document.createElement('i');
+    d.addEventListener('click', function(){ go(i); });
+    dots.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dots.children);
+
+  function paint(i){
+    dotEls.forEach(function(d,j){ d.classList.toggle('on', j===i); });
+    var dark = secs[i].classList.contains('hero') || secs[i].classList.contains('warn');
+    dots.classList.toggle('ondark', dark);
+    notes.innerHTML = secs[i].getAttribute('data-note') || '';
+  }
+
+  function go(i){
+    i = Math.max(0, Math.min(secs.length-1, i));
+    secs[i].scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // 表示中セクションの検出＋アニメーション発火
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      cur = secs.indexOf(e.target);
+      paint(cur);
+      // 動画は表示された時だけ再生（1スライドに複数動画がある場合も全部再生する）
+      e.target.querySelectorAll('video').forEach(function(v){
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      });
+      // 大きい数字はカウントアップ（一度だけ）
+      e.target.querySelectorAll('[data-count-to]').forEach(function(el){
+        if(el.dataset.counted) return;
+        el.dataset.counted = '1';
+        var target = parseFloat(el.getAttribute('data-count-to'));
+        var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        var dur = 900, t0 = performance.now();
+        function step(t){
+          var p = Math.min(1, (t - t0) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * eased).toFixed(dec);
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    });
+  }, {threshold:0.55});
+  secs.forEach(function(s){ io.observe(s); });
+
+  // キー操作（投影中の誤爆を防ぐため最小限）
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if(k==='ArrowDown'||k==='PageDown'||k===' '||k==='ArrowRight'){ e.preventDefault(); go(cur+1); }
+    else if(k==='ArrowUp'||k==='PageUp'||k==='ArrowLeft'){ e.preventDefault(); go(cur-1); }
+    else if(k==='Home'){ e.preventDefault(); go(0); }
+    else if(k==='End'){ e.preventDefault(); go(secs.length-1); }
+    else if(k==='n'||k==='N'){ notes.classList.toggle('show'); }
+  });
+
+  // 操作ヒントの自動フェード（投影中の映り込み防止）
+  var help = document.querySelector('.helpkey'), ht;
+  function nudge(){
+    help.classList.remove('hide');
+    clearTimeout(ht);
+    ht = setTimeout(function(){ help.classList.add('hide'); }, 5000);
+  }
+  document.addEventListener('mousemove', nudge);
+  nudge();
+
+  secs[0].classList.add('in');
+  paint(0);
+})();
+</script></body></html>
